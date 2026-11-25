@@ -101,6 +101,8 @@ const validHbs = [
   '<Outer as |item|><Inner @value={{item}} as |item|>{{item}}</Inner></Outer>',
   '<MyComponent as |handler|><button {{on "click" handler}}>X</button></MyComponent>',
   '{{#let this.fn as |handler|}}<button {{on "click" handler}}>X</button>{{/let}}',
+  // The inner `item` is not in scope in the `else` block
+  '{{#let this.a as |item|}}{{#if-let this.b as |item|}}{{item}}{{else}}{{item}}{{/if-let}}{{/let}}',
 ];
 
 const invalidHbs = [
