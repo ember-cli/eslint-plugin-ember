@@ -129,6 +129,10 @@ ruleTester.run('no-array-prototype-extensions', rule, {
     'const foo = new TrackedSet(); foo.clear();',
     'const foo = new TrackedWeakMap(); foo.clear();',
     'const foo = new TrackedWeakSet(); foo.clear();',
+    "import { trackedMap } from '@ember/reactive/collections'; const foo = trackedMap(); foo.clear();",
+    "import { trackedSet } from '@ember/reactive/collections'; const foo = trackedSet(); foo.clear();",
+    "import { trackedWeakMap } from '@ember/reactive/collections'; const foo = trackedWeakMap(); foo.clear();",
+    "import { trackedWeakSet } from '@ember/reactive/collections'; const foo = trackedWeakSet(); foo.clear();",
 
     // Variable names with the Set/Map words and Set/Map function call.
     'set.clear();',
@@ -173,6 +177,24 @@ ruleTester.run('no-array-prototype-extensions', rule, {
     // Class property definition (private) with non-array class.
     `class MyClass {
       #foo = new Set();
+      myFunc() {
+        this.#foo.clear();
+      }
+    }`,
+
+    // Class property definition with a tracked collection factory.
+    `import { trackedMap } from '@ember/reactive/collections';
+    class MyClass {
+      foo = trackedMap();
+      myFunc() {
+        this.foo.clear();
+      }
+    }`,
+
+    // Class property definition (private) with a tracked collection factory.
+    `import { trackedSet } from '@ember/reactive/collections';
+    class MyClass {
+      #foo = trackedSet();
       myFunc() {
         this.#foo.clear();
       }
@@ -1453,6 +1475,25 @@ import { get as g } from '@custom/object';
     {
       // Variable.
       code: 'const foo = new Array(); foo.clear();',
+      output: null,
+      errors: [{ messageId: 'main', type: 'CallExpression' }],
+    },
+    {
+      // Variable initialized with a tracked array.
+      code: "import { trackedArray } from '@ember/reactive/collections'; const foo = trackedArray(); foo.clear();",
+      output: null,
+      errors: [{ messageId: 'main', type: 'CallExpression' }],
+    },
+    {
+      // Class property initialized with a tracked array.
+      code: `
+      import { trackedArray } from '@ember/reactive/collections';
+      class MyClass {
+        foo = trackedArray();
+        myFunc() {
+          this.foo.clear();
+        }
+      }`,
       output: null,
       errors: [{ messageId: 'main', type: 'CallExpression' }],
     },
