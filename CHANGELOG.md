@@ -1,5 +1,18 @@
 # Changelog
 
+## Release (2026-11-30)
+
+* eslint-plugin-ember 13.11.8 (patch)
+
+#### :bug: Bug Fix
+* `eslint-plugin-ember`
+  * [#2878](https://github.com/ember-cli/eslint-plugin-ember/pull/2878) fix(rules): treat role="none" as a synonym of role="presentation" ([@johanrd](https://github.com/johanrd))
+  * [#2913](https://github.com/ember-cli/eslint-plugin-ember/pull/2913) fix(no-array-prototype-extensions): recognize tracked collection factories ([@balinterdi](https://github.com/balinterdi))
+
+#### Committers: 2
+- Balint Erdi ([@balinterdi](https://github.com/balinterdi))
+- Johan Røed ([@johanrd](https://github.com/johanrd))
+
 ## Release (2026-11-28)
 
 * eslint-plugin-ember 13.11.7 (patch)
