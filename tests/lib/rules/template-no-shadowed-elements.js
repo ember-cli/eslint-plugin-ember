@@ -26,6 +26,26 @@ ruleTester.run('template-no-shadowed-elements', rule, {
     "const kebab = (value) => value.toLowerCase();\n<template><code>{{kebab 'A'}}</code></template>",
     // A JS binding only shadows the tags inside its own scope.
     'function unrelated() { const code = 1; return code; }\n<template><code>x</code></template>',
+    // A lowercase binding that is not an element name is invoked on purpose.
+    "import item from './item';\n<template><item /></template>",
+    // A configured global is not a binding the template compiler sees.
+    {
+      code: '<template><svg><linearGradient><stop offset="0" /></linearGradient></svg></template>',
+      globals: { stop: 'readonly' },
+    },
+    // Types have no runtime value.
+    {
+      filename: 'x.gts',
+      code: 'type code = string;\ninterface section {}\n<template><code>x</code><section /></template>',
+    },
+    {
+      filename: 'x.gts',
+      code: "import type code from './code';\nimport { type other as section } from './code';\n<template><code>x</code><section /></template>",
+    },
+    {
+      filename: 'x.gts',
+      code: 'export function wrap<code>(value: code) {\n  return <template><code>{{value}}</code></template>;\n}',
+    },
   ],
 
   invalid: [
@@ -96,6 +116,7 @@ const hbsRuleTester = new RuleTester({
 
 hbsRuleTester.run('template-no-shadowed-elements', rule, {
   valid: [
+    { code: '<svg><stop offset="0" /></svg>', globals: { stop: 'readonly' } },
     '<div>content</div>',
     '<form><input /></form>',
     '{{#foo-bar as |Baz|}}<Baz />{{/foo-bar}}',
