@@ -2,8 +2,8 @@
   "solution": {
     "eslint-plugin-ember": {
       "impact": "patch",
-      "oldVersion": "13.11.7",
-      "newVersion": "13.11.8",
+      "oldVersion": "13.11.8",
+      "newVersion": "13.11.9",
       "tagName": "latest",
       "constraints": [
         {
@@ -14,5 +14,5 @@
       "pkgJSONPath": "./package.json"
     }
   },
-  "description": "## Release (2026-11-30)\n\n* eslint-plugin-ember 13.11.8 (patch)\n\n#### :bug: Bug Fix\n* `eslint-plugin-ember`\n  * [#2878](https://github.com/ember-cli/eslint-plugin-ember/pull/2878) fix(rules): treat role=\"none\" as a synonym of role=\"presentation\" ([@johanrd](https://github.com/johanrd))\n  * [#2913](https://github.com/ember-cli/eslint-plugin-ember/pull/2913) fix(no-array-prototype-extensions): recognize tracked collection factories ([@balinterdi](https://github.com/balinterdi))\n\n#### Committers: 2\n- Balint Erdi ([@balinterdi](https://github.com/balinterdi))\n- Johan Røed ([@johanrd](https://github.com/johanrd))\n"
+  "description": "## Release (2026-12-01)\n\n* eslint-plugin-ember 13.11.9 (patch)\n\n#### :bug: Bug Fix\n* `eslint-plugin-ember`\n  * [#2917](https://github.com/ember-cli/eslint-plugin-ember/pull/2917) fix(template-no-shadowed-elements): report tags shadowed by a JS binding ([@johanrd](https://github.com/johanrd))\n  * [#2916](https://github.com/ember-cli/eslint-plugin-ember/pull/2916) fix(template-no-unused-block-params): block params are not in scope in the else block ([@bardrop](https://github.com/bardrop))\n\n#### Committers: 2\n- Johan Røed ([@johanrd](https://github.com/johanrd))\n- bardrop ([@bardrop](https://github.com/bardrop))\n"
 }
