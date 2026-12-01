@@ -22,9 +22,45 @@ ruleTester.run('template-no-shadowed-elements', rule, {
     '<template><FooBar as |Baz|><Baz /></FooBar></template>',
     '<template>{{#with foo=(component "blah-zorz") as |Div|}}<Div></Div>{{/with}}</template>',
     '<template><Foo as |bar|><bar.baz /></Foo></template>',
+    // A JS binding that is not used as a tag shadows nothing.
+    "const kebab = (value) => value.toLowerCase();\n<template><code>{{kebab 'A'}}</code></template>",
+    // A JS binding only shadows the tags inside its own scope.
+    'function unrelated() { const code = 1; return code; }\n<template><code>x</code></template>',
   ],
 
   invalid: [
+    // In gjs/gts a tag whose name is a JS binding in scope is compiled as a
+    // component invocation, so a module-level helper turns <code> into a call.
+    {
+      code: "const code = (value) => value.toLowerCase();\n<template>{{code 'A'}}<code>x</code></template>",
+      output: null,
+      errors: [
+        {
+          message: 'Component name "code" shadows HTML element <code>. Use a different name.',
+          type: 'GlimmerElementNode',
+        },
+      ],
+    },
+    {
+      code: "import div from './my-component';\n<template><div></div></template>",
+      output: null,
+      errors: [
+        {
+          message: 'Component name "div" shadows HTML element <div>. Use a different name.',
+          type: 'GlimmerElementNode',
+        },
+      ],
+    },
+    {
+      code: 'export default function wrap(section) {\n  return <template><section>x</section></template>;\n}',
+      output: null,
+      errors: [
+        {
+          message: 'Component name "section" shadows HTML element <section>. Use a different name.',
+          type: 'GlimmerElementNode',
+        },
+      ],
+    },
     {
       code: '<template><FooBar as |div|><div></div></FooBar></template>',
       output: null,
