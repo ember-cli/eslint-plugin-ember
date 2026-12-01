@@ -1,5 +1,18 @@
 # Changelog
 
+## Release (2026-12-01)
+
+* eslint-plugin-ember 13.11.9 (patch)
+
+#### :bug: Bug Fix
+* `eslint-plugin-ember`
+  * [#2917](https://github.com/ember-cli/eslint-plugin-ember/pull/2917) fix(template-no-shadowed-elements): report tags shadowed by a JS binding ([@johanrd](https://github.com/johanrd))
+  * [#2916](https://github.com/ember-cli/eslint-plugin-ember/pull/2916) fix(template-no-unused-block-params): block params are not in scope in the else block ([@bardrop](https://github.com/bardrop))
+
+#### Committers: 2
+- Johan Røed ([@johanrd](https://github.com/johanrd))
+- bardrop ([@bardrop](https://github.com/bardrop))
+
 ## Release (2026-11-30)
 
 * eslint-plugin-ember 13.11.8 (patch)
