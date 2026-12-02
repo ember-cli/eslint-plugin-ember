@@ -18,6 +18,11 @@ import $ from 'jquery';
 $('#something-rendered-by-jquery-plugin').on('click', () => {
   this._handlerActionFromController();
 });
+
+const $element = $('#something-rendered-by-jquery-plugin');
+$element.find('button').on('click', () => {
+  this._handlerActionFromController();
+});
 ```
 
 Examples of **correct** code for this rule:
