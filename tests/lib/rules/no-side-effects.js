@@ -123,8 +123,20 @@ eslintTester.run('no-side-effects', rule, {
       code: 'class Foo { get foo() { this.x = x; } }',
       options: [{ checkPlainGetters: true }],
     },
+
+    // Functions stored as object property values are not invoked by the getter:
+    'import Component from "@ember/component"; class Foo extends Component { get foo() { return { bar: (x) => { this.x = x; } }; } }',
+    'import Component from "@ember/component"; class Foo extends Component { get foo() { return { bar: function (x) { this.x = x; } }; } }',
+    'import Component from "@ember/component"; class Foo extends Component { get foo() { return { bar(x) { this.x = x; } }; } }',
+    'computed(function() { return { bar: () => { this.set("x", 1); } }; })',
   ].map(addComputedImport),
   invalid: [
+    {
+      // Function passed as a call argument may run during the getter:
+      code: 'import Component from "@ember/component"; class Foo extends Component { get foo() { [1].forEach((x) => { this.x = x; }); return 1; } }',
+      output: null,
+      errors: [{ message: ERROR_MESSAGE, type: 'AssignmentExpression' }],
+    },
     // this.set
     {
       code: 'computed(function() {this.set("testAmount", test.length); return "";})',
