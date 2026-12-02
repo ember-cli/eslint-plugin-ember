@@ -1,5 +1,16 @@
 # Changelog
 
+## Release (2026-12-02)
+
+* eslint-plugin-ember 13.11.10 (patch)
+
+#### :bug: Bug Fix
+* `eslint-plugin-ember`
+  * [#2918](https://github.com/ember-cli/eslint-plugin-ember/pull/2918) fix(no-side-effects): ignore functions stored as object property values ([@abedinm](https://github.com/abedinm))
+
+#### Committers: 1
+- Minhazul Abedin ([@abedinm](https://github.com/abedinm))
+
 ## Release (2026-12-01)
 
 * eslint-plugin-ember 13.11.9 (patch)
