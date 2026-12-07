@@ -19,6 +19,10 @@ eslintTester.run('use-ember-get-and-set', rule, {
       parserOptions: { ecmaVersion: 2022, sourceType: 'module' },
     },
     'get(this, "test")',
+    {
+      code: 'import Ember from "ember"; import Component from "@ember/component"; Ember.get(this, "test")',
+      parserOptions: { ecmaVersion: 2022, sourceType: 'module' },
+    },
     'get(controller, "test")',
     'set(this, "test", someValue)',
     'set(controller, "test", someValue)',
@@ -418,6 +422,15 @@ eslintTester.run('use-ember-get-and-set', rule, {
       code: "this.get('value')",
       output: null,
       options: [{ ignoreNonThisExpressions: true }],
+      errors: [{ message: 'Use get/set' }],
+    },
+
+    // Imports after the `ember` import keep the autofix working.
+    {
+      code: 'import Ember from "ember"; import Component from "@ember/component"; this.get("test")',
+      output:
+        'import Ember from "ember"; import Component from "@ember/component"; Ember.get(this, "test")',
+      parserOptions: { ecmaVersion: 2022, sourceType: 'module' },
       errors: [{ message: 'Use get/set' }],
     },
 
