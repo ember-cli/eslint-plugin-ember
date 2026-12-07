@@ -54,8 +54,58 @@ eslintTester.run('jquery-ember-run', rule, {
 
     // Not `on`
     'import $ from "jquery"; $("#item").notOn("click", () => {this.handle();});',
+
+    // jQuery object stored in a variable, with run loop
+    `import { bind } from "@ember/runloop";
+     import $ from "jquery";
+     const $el = $("#item");
+     $el.on("click", () => { bind(this, this.handle); });`,
+    `import { bind } from "@ember/runloop";
+     import $ from "jquery";
+     $("#item").find("button").on("click", () => { bind(this, this.handle); });`,
+
+    // Variable that is not a jQuery object
+    'import $ from "jquery"; const notJquery = $.extend({}, {}); notJquery.on("click", () => {this.handle();});',
+    'import $ from "jquery"; const el = $("#item").val(); el.on("click", () => {this.handle();});',
+    'import $ from "jquery"; let el = $("#item"); el = other; el.on("click", () => {this.handle();});',
+
+    // DOM elements that share method names with jQuery traversal methods
+    `import $ from "jquery";
+     let $div = document.querySelector("div");
+     $div.closest(".parent");`,
+    `import $ from "jquery";
+     let $div = document.querySelector("div");
+     $div.closest(".parent").on("click", () => { this.handle(); });`,
+    'import $ from "jquery"; const el = document.querySelector("div"); el.on("click", () => {this.handle();});',
+    'import $ from "jquery"; const $el = $("#item")[0]; $el.closest(".parent").on("click", () => {this.handle();});',
+    'const $div = document.querySelector("div"); $div.closest(".parent").on("click", () => {this.handle();});',
   ],
   invalid: [
+    {
+      // jQuery object stored in a variable
+      code: 'import $ from "jquery"; const $el = $("#item"); $el.on("click", () => { this.handle(); });',
+      output: null,
+      errors: [{ message: ERROR_MESSAGE, type: 'MemberExpression' }],
+    },
+    {
+      // Global jQuery object stored in a variable
+      code: 'const $el = $("#item"); $el.on("click", () => { this.handle(); });',
+      output: null,
+      globals: { $: true },
+      errors: [{ message: ERROR_MESSAGE, type: 'MemberExpression' }],
+    },
+    {
+      // Element found from a jQuery object stored in a variable
+      code: 'import $ from "jquery"; const $parent = $("<div><button>Click Me</button></div>"); $parent.find("button").on("click", () => { this.handle(); });',
+      output: null,
+      errors: [{ message: ERROR_MESSAGE, type: 'MemberExpression' }],
+    },
+    {
+      // Traversal chained directly on jQuery
+      code: 'import $ from "jquery"; $("#item").find("button").on("click", () => { this.handle(); });',
+      output: null,
+      errors: [{ message: ERROR_MESSAGE, type: 'MemberExpression' }],
+    },
     {
       // jQuery from Ember
       code: 'import Ember from "ember"; Ember.$("#item").on("click", () => { this.handle(); });',
