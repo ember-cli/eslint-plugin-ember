@@ -1,5 +1,17 @@
 # Changelog
 
+## Release (2026-12-07)
+
+* eslint-plugin-ember 13.11.11 (patch)
+
+#### :bug: Bug Fix
+* `eslint-plugin-ember`
+  * [#2922](https://github.com/ember-cli/eslint-plugin-ember/pull/2922) fix(use-ember-get-and-set): keep the Ember import alias when other imports follow ([@abedinm](https://github.com/abedinm))
+  * [#2919](https://github.com/ember-cli/eslint-plugin-ember/pull/2919) fix(jquery-ember-run): detect jQuery objects stored in variables or reached via traversal methods ([@abedinm](https://github.com/abedinm))
+
+#### Committers: 1
+- Minhazul Abedin ([@abedinm](https://github.com/abedinm))
+
 ## Release (2026-12-02)
 
 * eslint-plugin-ember 13.11.10 (patch)
