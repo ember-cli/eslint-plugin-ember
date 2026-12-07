@@ -68,6 +68,17 @@ eslintTester.run('jquery-ember-run', rule, {
     'import $ from "jquery"; const notJquery = $.extend({}, {}); notJquery.on("click", () => {this.handle();});',
     'import $ from "jquery"; const el = $("#item").val(); el.on("click", () => {this.handle();});',
     'import $ from "jquery"; let el = $("#item"); el = other; el.on("click", () => {this.handle();});',
+
+    // DOM elements that share method names with jQuery traversal methods
+    `import $ from "jquery";
+     let $div = document.querySelector("div");
+     $div.closest(".parent");`,
+    `import $ from "jquery";
+     let $div = document.querySelector("div");
+     $div.closest(".parent").on("click", () => { this.handle(); });`,
+    'import $ from "jquery"; const el = document.querySelector("div"); el.on("click", () => {this.handle();});',
+    'import $ from "jquery"; const $el = $("#item")[0]; $el.closest(".parent").on("click", () => {this.handle();});',
+    'const $div = document.querySelector("div"); $div.closest(".parent").on("click", () => {this.handle();});',
   ],
   invalid: [
     {
