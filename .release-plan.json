@@ -2,8 +2,8 @@
   "solution": {
     "eslint-plugin-ember": {
       "impact": "patch",
-      "oldVersion": "13.11.8",
-      "newVersion": "13.11.9",
+      "oldVersion": "13.11.9",
+      "newVersion": "13.11.10",
       "tagName": "latest",
       "constraints": [
         {
@@ -14,5 +14,5 @@
       "pkgJSONPath": "./package.json"
     }
   },
-  "description": "## Release (2026-12-01)\n\n* eslint-plugin-ember 13.11.9 (patch)\n\n#### :bug: Bug Fix\n* `eslint-plugin-ember`\n  * [#2917](https://github.com/ember-cli/eslint-plugin-ember/pull/2917) fix(template-no-shadowed-elements): report tags shadowed by a JS binding ([@johanrd](https://github.com/johanrd))\n  * [#2916](https://github.com/ember-cli/eslint-plugin-ember/pull/2916) fix(template-no-unused-block-params): block params are not in scope in the else block ([@bardrop](https://github.com/bardrop))\n\n#### Committers: 2\n- Johan Røed ([@johanrd](https://github.com/johanrd))\n- bardrop ([@bardrop](https://github.com/bardrop))\n"
+  "description": "## Release (2026-12-02)\n\n* eslint-plugin-ember 13.11.10 (patch)\n\n#### :bug: Bug Fix\n* `eslint-plugin-ember`\n  * [#2918](https://github.com/ember-cli/eslint-plugin-ember/pull/2918) fix(no-side-effects): ignore functions stored as object property values ([@abedinm](https://github.com/abedinm))\n\n#### Committers: 1\n- Minhazul Abedin ([@abedinm](https://github.com/abedinm))\n"
 }
