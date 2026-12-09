@@ -1,6 +1,6 @@
 {
   "name": "eslint-plugin-ember",
-  "version": "13.11.11",
+  "version": "13.11.12",
   "description": "ESLint plugin for Ember.js apps",
   "keywords": [
     "eslint",
