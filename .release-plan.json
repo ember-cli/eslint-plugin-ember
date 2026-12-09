@@ -2,8 +2,8 @@
   "solution": {
     "eslint-plugin-ember": {
       "impact": "patch",
-      "oldVersion": "13.11.10",
-      "newVersion": "13.11.11",
+      "oldVersion": "13.11.11",
+      "newVersion": "13.11.12",
       "tagName": "latest",
       "constraints": [
         {
@@ -14,5 +14,5 @@
       "pkgJSONPath": "./package.json"
     }
   },
-  "description": "## Release (2026-12-07)\n\n* eslint-plugin-ember 13.11.11 (patch)\n\n#### :bug: Bug Fix\n* `eslint-plugin-ember`\n  * [#2922](https://github.com/ember-cli/eslint-plugin-ember/pull/2922) fix(use-ember-get-and-set): keep the Ember import alias when other imports follow ([@abedinm](https://github.com/abedinm))\n  * [#2919](https://github.com/ember-cli/eslint-plugin-ember/pull/2919) fix(jquery-ember-run): detect jQuery objects stored in variables or reached via traversal methods ([@abedinm](https://github.com/abedinm))\n\n#### Committers: 1\n- Minhazul Abedin ([@abedinm](https://github.com/abedinm))\n"
+  "description": "## Release (2026-12-09)\n\n* eslint-plugin-ember 13.11.12 (patch)\n\n#### :bug: Bug Fix\n* `eslint-plugin-ember`\n  * [#2925](https://github.com/ember-cli/eslint-plugin-ember/pull/2925) fix(template-no-unnecessary-curly-parens): keep `{{{`, `~` and extra arguments ([@bardrop](https://github.com/bardrop))\n\n#### Committers: 1\n- bardrop ([@bardrop](https://github.com/bardrop))\n"
 }

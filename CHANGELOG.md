@@ -1,5 +1,16 @@
 # Changelog
 
+## Release (2026-12-09)
+
+* eslint-plugin-ember 13.11.12 (patch)
+
+#### :bug: Bug Fix
+* `eslint-plugin-ember`
+  * [#2925](https://github.com/ember-cli/eslint-plugin-ember/pull/2925) fix(template-no-unnecessary-curly-parens): keep `{{{`, `~` and extra arguments ([@bardrop](https://github.com/bardrop))
+
+#### Committers: 1
+- bardrop ([@bardrop](https://github.com/bardrop))
+
 ## Release (2026-12-07)
 
 * eslint-plugin-ember 13.11.11 (patch)
