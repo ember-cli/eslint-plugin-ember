@@ -12,6 +12,9 @@ const validHbs = [
   '{{(this.helper)}}',
   '{{concat "a" "b"}}',
   '{{concat (capitalize "foo") "-bar"}}',
+  // The result of the sub-expression is called with more arguments, so the parentheses are needed.
+  '{{(if @short this.shortDate this.longDate) @date}}',
+  '{{(helper "format-date" locale="en") date=@date}}',
 ];
 
 const invalidHbs = [
@@ -38,6 +41,16 @@ const invalidHbs = [
   {
     code: '{{(helper a="b")}}',
     output: '{{helper a="b"}}',
+    errors: [{ messageId: 'noUnnecessaryCurlyParens' }],
+  },
+  {
+    code: '{{{(t "welcome")}}}',
+    output: '{{{t "welcome"}}}',
+    errors: [{ messageId: 'noUnnecessaryCurlyParens' }],
+  },
+  {
+    code: '<p>{{~(concat "a" "b")~}}</p>',
+    output: '<p>{{~concat "a" "b"~}}</p>',
     errors: [{ messageId: 'noUnnecessaryCurlyParens' }],
   },
 ];

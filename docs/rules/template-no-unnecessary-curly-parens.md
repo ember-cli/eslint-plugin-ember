@@ -32,6 +32,7 @@ This rule **allows** the following:
   {{(foo)}}
   {{concat "a" "b"}}
   {{concat (capitalize "foo") "-bar"}}
+  {{(if @short this.shortDate this.longDate) @date}}
 </template>
 ```
 
