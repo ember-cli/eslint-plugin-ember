@@ -1,5 +1,21 @@
 # Changelog
 
+## Release (2026-12-14)
+
+* eslint-plugin-ember 13.11.13 (patch)
+
+#### :bug: Bug Fix
+* `eslint-plugin-ember`
+  * [#2929](https://github.com/ember-cli/eslint-plugin-ember/pull/2929) fix(template-no-unnecessary-curly-strings): skip the autofix when plain text would change the template ([@bardrop](https://github.com/bardrop))
+
+#### :house: Internal
+* `eslint-plugin-ember`
+  * [#2927](https://github.com/ember-cli/eslint-plugin-ember/pull/2927) Upgrade vitest and @vitest/coverage-v8 to v4 ([@NullVoxPopuli-ai-agent](https://github.com/NullVoxPopuli-ai-agent))
+
+#### Committers: 2
+- @NullVoxPopuli's reduced-access machine account for AI usage ([@NullVoxPopuli-ai-agent](https://github.com/NullVoxPopuli-ai-agent))
+- bardrop ([@bardrop](https://github.com/bardrop))
+
 ## Release (2026-12-09)
 
 * eslint-plugin-ember 13.11.12 (patch)
