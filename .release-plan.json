@@ -2,17 +2,21 @@
   "solution": {
     "eslint-plugin-ember": {
       "impact": "patch",
-      "oldVersion": "13.11.11",
-      "newVersion": "13.11.12",
+      "oldVersion": "13.11.12",
+      "newVersion": "13.11.13",
       "tagName": "latest",
       "constraints": [
         {
           "impact": "patch",
           "reason": "Appears in changelog section :bug: Bug Fix"
+        },
+        {
+          "impact": "patch",
+          "reason": "Appears in changelog section :house: Internal"
         }
       ],
       "pkgJSONPath": "./package.json"
     }
   },
-  "description": "## Release (2026-12-09)\n\n* eslint-plugin-ember 13.11.12 (patch)\n\n#### :bug: Bug Fix\n* `eslint-plugin-ember`\n  * [#2925](https://github.com/ember-cli/eslint-plugin-ember/pull/2925) fix(template-no-unnecessary-curly-parens): keep `{{{`, `~` and extra arguments ([@bardrop](https://github.com/bardrop))\n\n#### Committers: 1\n- bardrop ([@bardrop](https://github.com/bardrop))\n"
+  "description": "## Release (2026-12-14)\n\n* eslint-plugin-ember 13.11.13 (patch)\n\n#### :bug: Bug Fix\n* `eslint-plugin-ember`\n  * [#2929](https://github.com/ember-cli/eslint-plugin-ember/pull/2929) fix(template-no-unnecessary-curly-strings): skip the autofix when plain text would change the template ([@bardrop](https://github.com/bardrop))\n\n#### :house: Internal\n* `eslint-plugin-ember`\n  * [#2927](https://github.com/ember-cli/eslint-plugin-ember/pull/2927) Upgrade vitest and @vitest/coverage-v8 to v4 ([@NullVoxPopuli-ai-agent](https://github.com/NullVoxPopuli-ai-agent))\n\n#### Committers: 2\n- @NullVoxPopuli's reduced-access machine account for AI usage ([@NullVoxPopuli-ai-agent](https://github.com/NullVoxPopuli-ai-agent))\n- bardrop ([@bardrop](https://github.com/bardrop))\n"
 }
