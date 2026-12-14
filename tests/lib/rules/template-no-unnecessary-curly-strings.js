@@ -30,6 +30,62 @@ const invalidHbs = [
     output: '<FooBar class="btn">Foo</FooBar>',
     errors: [{ messageId: 'unnecessary' }],
   },
+  {
+    code: '<p class="a {{"b"}}">{{"it\'s"}}</p>',
+    output: '<p class="a b">it\'s</p>',
+    errors: [{ messageId: 'unnecessary' }, { messageId: 'unnecessary' }],
+  },
+
+  // Not fixed: the string would not stay plain text in the template.
+  {
+    code: '<p>{{"{{"}}</p>',
+    output: null,
+    errors: [{ messageId: 'unnecessary' }],
+  },
+  {
+    code: '<p>{{"<b>bold</b>"}}</p>',
+    output: null,
+    errors: [{ messageId: 'unnecessary' }],
+  },
+  {
+    code: '<p>{{"&copy;"}}</p>',
+    output: null,
+    errors: [{ messageId: 'unnecessary' }],
+  },
+  {
+    code: '<p>{{@foo}}{{"}"}}</p>',
+    output: null,
+    errors: [{ messageId: 'unnecessary' }],
+  },
+  {
+    code: '<p>{{"a\\"}}{{@foo}}</p>',
+    output: null,
+    errors: [{ messageId: 'unnecessary' }],
+  },
+  {
+    code: '<div title={{"{{"}} data-foo={{"&amp;"}}></div>',
+    output: null,
+    errors: [{ messageId: 'unnecessary' }, { messageId: 'unnecessary' }],
+  },
+
+  // Not fixed: the quote would end the attribute value.
+  {
+    code: "<div title={{'it\\'s'}} class=\"a {{'\"b\"'}}\"></div>",
+    output: null,
+    errors: [{ messageId: 'unnecessary' }, { messageId: 'unnecessary' }],
+  },
+
+  // Not fixed: plain text can not strip whitespace like `~` does.
+  {
+    code: '<p>\n  {{~"foo"~}}\n</p>',
+    output: null,
+    errors: [{ messageId: 'unnecessary' }],
+  },
+  {
+    code: '<p class="a {{~"b"}}"></p>',
+    output: null,
+    errors: [{ messageId: 'unnecessary' }],
+  },
 ];
 
 function wrapTemplate(entry) {
