@@ -1,5 +1,10 @@
 # Changelog
 
+
+
+
+
+
 ## Release (2026-12-14)
 
 * eslint-plugin-ember 13.11.13 (patch)
