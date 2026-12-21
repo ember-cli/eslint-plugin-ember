@@ -154,6 +154,22 @@ hbsRuleTester.run('template-no-inline-linkto', rule, {
       output: null,
       errors: [{ messageId: 'noInlineLinkTo' }],
     },
+    // Text that would not stay plain text in the block stays a string
+    {
+      code: '{{link-to "<b>Home</b>" "index"}}',
+      output: '{{#link-to "index"}}{{"<b>Home</b>"}}{{/link-to}}',
+      errors: [{ messageId: 'noInlineLinkTo' }],
+    },
+    {
+      code: '{{link-to "&copy; {{year}}" "index"}}',
+      output: '{{#link-to "index"}}{{"&copy; {{year}}"}}{{/link-to}}',
+      errors: [{ messageId: 'noInlineLinkTo' }],
+    },
+    {
+      code: '{{link-to "a\\" \'index\'}}',
+      output: '{{#link-to \'index\'}}{{"a\\"}}{{/link-to}}',
+      errors: [{ messageId: 'noInlineLinkTo' }],
+    },
     // Angle bracket with no content
     {
       code: '<LinkTo @route="index" />',
