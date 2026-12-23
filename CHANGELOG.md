@@ -2,6 +2,17 @@
 
 ## Release (2026-12-23)
 
+* eslint-plugin-ember 13.12.0 (minor)
+
+#### :rocket: Enhancement
+* `eslint-plugin-ember`
+  * [#2939](https://github.com/ember-cli/eslint-plugin-ember/pull/2939) feat: add no-args-in-class-fields rule ([@enezmeric](https://github.com/enezmeric))
+
+#### Committers: 1
+- Enez Meriç Karakaya ([@enezmeric](https://github.com/enezmeric))
+
+## Release (2026-12-23)
+
 * eslint-plugin-ember 13.11.15 (patch)
 
 #### :bug: Bug Fix
