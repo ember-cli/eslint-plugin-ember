@@ -2,21 +2,17 @@
   "solution": {
     "eslint-plugin-ember": {
       "impact": "patch",
-      "oldVersion": "13.11.12",
-      "newVersion": "13.11.13",
+      "oldVersion": "13.11.13",
+      "newVersion": "13.11.14",
       "tagName": "latest",
       "constraints": [
         {
           "impact": "patch",
           "reason": "Appears in changelog section :bug: Bug Fix"
-        },
-        {
-          "impact": "patch",
-          "reason": "Appears in changelog section :house: Internal"
         }
       ],
       "pkgJSONPath": "./package.json"
     }
   },
-  "description": "## Release (2026-12-14)\n\n* eslint-plugin-ember 13.11.13 (patch)\n\n#### :bug: Bug Fix\n* `eslint-plugin-ember`\n  * [#2929](https://github.com/ember-cli/eslint-plugin-ember/pull/2929) fix(template-no-unnecessary-curly-strings): skip the autofix when plain text would change the template ([@bardrop](https://github.com/bardrop))\n\n#### :house: Internal\n* `eslint-plugin-ember`\n  * [#2927](https://github.com/ember-cli/eslint-plugin-ember/pull/2927) Upgrade vitest and @vitest/coverage-v8 to v4 ([@NullVoxPopuli-ai-agent](https://github.com/NullVoxPopuli-ai-agent))\n\n#### Committers: 2\n- @NullVoxPopuli's reduced-access machine account for AI usage ([@NullVoxPopuli-ai-agent](https://github.com/NullVoxPopuli-ai-agent))\n- bardrop ([@bardrop](https://github.com/bardrop))\n"
+  "description": "## Release (2026-12-23)\n\n* eslint-plugin-ember 13.11.14 (patch)\n\n#### :bug: Bug Fix\n* `eslint-plugin-ember`\n  * [#2936](https://github.com/ember-cli/eslint-plugin-ember/pull/2936) fix(use-ember-get-and-set): ignore instances of collections with their own get/set ([@enezmeric](https://github.com/enezmeric))\n  * [#2934](https://github.com/ember-cli/eslint-plugin-ember/pull/2934) fix(template-no-inline-linkto): keep the link text a string when it is not plain text ([@bardrop](https://github.com/bardrop))\n\n#### Committers: 2\n- Enez Meriç Karakaya ([@enezmeric](https://github.com/enezmeric))\n- bardrop ([@bardrop](https://github.com/bardrop))\n"
 }
