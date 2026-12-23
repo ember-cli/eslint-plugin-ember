@@ -51,6 +51,23 @@ ruleTester.run('template-no-redundant-fn', rule, {
   ],
 
   invalid: [
+    // `fn` imported from `@ember/helper` is Ember's built-in helper.
+    {
+      code: `import { fn } from '@ember/helper';
+      <template>
+        <button {{on "click" (fn this.handleClick)}}>Click</button>
+      </template>`,
+      output: `import { fn } from '@ember/helper';
+      <template>
+        <button {{on "click" this.handleClick}}>Click</button>
+      </template>`,
+      errors: [
+        {
+          message:
+            'Unnecessary use of (fn) helper. Pass the function directly instead: this.handleClick',
+        },
+      ],
+    },
     {
       code: `<template>
         <button {{on "click" (fn this.handleClick)}}>Click</button>
