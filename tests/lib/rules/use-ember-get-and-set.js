@@ -57,6 +57,28 @@ eslintTester.run('use-ember-get-and-set', rule, {
       parserOptions: { ecmaVersion: 2022, sourceType: 'module' },
     },
 
+    // Instances of classes that have their own `get` and `set`
+    {
+      code: "const map = new Map(); function f() { map.set('key', 1); return map.get('key'); }",
+      parserOptions: { ecmaVersion: 2022, sourceType: 'module' },
+    },
+    {
+      code: "function f(url) { const params = new URLSearchParams(url); return params.get('key'); }",
+      parserOptions: { ecmaVersion: 2022, sourceType: 'module' },
+    },
+    {
+      code: "const map = trackedMap(); map.get('key');",
+      parserOptions: { ecmaVersion: 2022, sourceType: 'module' },
+    },
+    {
+      code: "class A { map = new TrackedMap(); f() { return this.map.get('key'); } }",
+      parserOptions: { ecmaVersion: 2022, sourceType: 'module' },
+    },
+    {
+      code: 'class A { #map = new WeakMap(); f(key) { this.#map.set(key, 1); } }',
+      parserOptions: { ecmaVersion: 2022, sourceType: 'module' },
+    },
+
     // ignoreNonThisExpressions
     {
       code: "let a = new Map(); a.set('name', 'Tomster');",
@@ -81,6 +103,18 @@ eslintTester.run('use-ember-get-and-set', rule, {
     },
   ],
   invalid: [
+    {
+      code: "const { model } = new Map(); model.get('key');",
+      output: null,
+      parserOptions: { ecmaVersion: 2022, sourceType: 'module' },
+      errors: [{ message: 'Use get/set' }],
+    },
+    {
+      code: "class A { static map = new Map(); f() { this.map.get('key'); } }",
+      output: null,
+      parserOptions: { ecmaVersion: 2022, sourceType: 'module' },
+      errors: [{ message: 'Use get/set' }],
+    },
     // Non-fixable errors
     {
       code: 'this.get("test")',
