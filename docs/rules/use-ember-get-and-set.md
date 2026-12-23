@@ -41,6 +41,8 @@ getProperties(object, 'foo', 'bar');
 setProperties(object, { foo: 'bar', baz: 'qux' });
 ```
 
+Calls on a variable or class field initialized to a native or tracked collection with its own `get`/`set` (for example `new Map()`, `new URLSearchParams()` or `trackedMap()`) are ignored.
+
 ## Configuration
 
 <!-- begin auto-generated rule options list -->
