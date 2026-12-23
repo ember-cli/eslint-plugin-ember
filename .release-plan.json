@@ -2,8 +2,8 @@
   "solution": {
     "eslint-plugin-ember": {
       "impact": "patch",
-      "oldVersion": "13.11.13",
-      "newVersion": "13.11.14",
+      "oldVersion": "13.11.14",
+      "newVersion": "13.11.15",
       "tagName": "latest",
       "constraints": [
         {
@@ -14,5 +14,5 @@
       "pkgJSONPath": "./package.json"
     }
   },
-  "description": "## Release (2026-12-23)\n\n* eslint-plugin-ember 13.11.14 (patch)\n\n#### :bug: Bug Fix\n* `eslint-plugin-ember`\n  * [#2936](https://github.com/ember-cli/eslint-plugin-ember/pull/2936) fix(use-ember-get-and-set): ignore instances of collections with their own get/set ([@enezmeric](https://github.com/enezmeric))\n  * [#2934](https://github.com/ember-cli/eslint-plugin-ember/pull/2934) fix(template-no-inline-linkto): keep the link text a string when it is not plain text ([@bardrop](https://github.com/bardrop))\n\n#### Committers: 2\n- Enez Meriç Karakaya ([@enezmeric](https://github.com/enezmeric))\n- bardrop ([@bardrop](https://github.com/bardrop))\n"
+  "description": "## Release (2026-12-23)\n\n* eslint-plugin-ember 13.11.15 (patch)\n\n#### :bug: Bug Fix\n* `eslint-plugin-ember`\n  * [#2937](https://github.com/ember-cli/eslint-plugin-ember/pull/2937) fix(template-no-redundant-fn): check fn imported from @ember/helper ([@enezmeric](https://github.com/enezmeric))\n\n#### Committers: 1\n- Enez Meriç Karakaya ([@enezmeric](https://github.com/enezmeric))\n"
 }

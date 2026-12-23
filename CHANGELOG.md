@@ -2,6 +2,17 @@
 
 ## Release (2026-12-23)
 
+* eslint-plugin-ember 13.11.15 (patch)
+
+#### :bug: Bug Fix
+* `eslint-plugin-ember`
+  * [#2937](https://github.com/ember-cli/eslint-plugin-ember/pull/2937) fix(template-no-redundant-fn): check fn imported from @ember/helper ([@enezmeric](https://github.com/enezmeric))
+
+#### Committers: 1
+- Enez Meriç Karakaya ([@enezmeric](https://github.com/enezmeric))
+
+## Release (2026-12-23)
+
 * eslint-plugin-ember 13.11.14 (patch)
 
 #### :bug: Bug Fix
