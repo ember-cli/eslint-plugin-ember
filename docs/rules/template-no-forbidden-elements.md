@@ -1,6 +1,6 @@
 # ember/template-no-forbidden-elements
 
-💼 This rule is enabled in the 📋 `template-lint-migration` [config](https://github.com/ember-cli/eslint-plugin-ember#-configurations).
+💼 This rule is enabled in the following [configs](https://github.com/ember-cli/eslint-plugin-ember#-configurations): 📋 `template-lint-migration`, 🧪 `v14-alpha`.
 
 <!-- end auto-generated rule header -->
 
