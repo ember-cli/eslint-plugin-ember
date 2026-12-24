@@ -1,18 +1,18 @@
 {
   "solution": {
     "eslint-plugin-ember": {
-      "impact": "minor",
-      "oldVersion": "13.11.15",
-      "newVersion": "13.12.0",
+      "impact": "patch",
+      "oldVersion": "13.12.0",
+      "newVersion": "13.12.1",
       "tagName": "latest",
       "constraints": [
         {
-          "impact": "minor",
-          "reason": "Appears in changelog section :rocket: Enhancement"
+          "impact": "patch",
+          "reason": "Appears in changelog section :bug: Bug Fix"
         }
       ],
       "pkgJSONPath": "./package.json"
     }
   },
-  "description": "## Release (2026-12-23)\n\n* eslint-plugin-ember 13.12.0 (minor)\n\n#### :rocket: Enhancement\n* `eslint-plugin-ember`\n  * [#2939](https://github.com/ember-cli/eslint-plugin-ember/pull/2939) feat: add no-args-in-class-fields rule ([@enezmeric](https://github.com/enezmeric))\n\n#### Committers: 1\n- Enez Meriç Karakaya ([@enezmeric](https://github.com/enezmeric))\n"
+  "description": "## Release (2026-12-24)\n\n* eslint-plugin-ember 13.12.1 (patch)\n\n#### :bug: Bug Fix\n* `eslint-plugin-ember`\n  * [#2944](https://github.com/ember-cli/eslint-plugin-ember/pull/2944) fix(template-no-html-comments): keep the template valid when the comment contains a mustache ([@Kelpy2004](https://github.com/Kelpy2004))\n\n#### Committers: 1\n- Aryan Katiyar ([@Kelpy2004](https://github.com/Kelpy2004))\n"
 }
