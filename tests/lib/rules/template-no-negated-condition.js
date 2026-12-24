@@ -245,6 +245,7 @@ hbsRuleTester.run('template-no-negated-condition', rule, {
       code: '{{input class=(if (not (lte c 10)) "some-class" "other-class")}}',
       options: [{ simplifyHelpers: false }],
     },
+    '{{#if a}}x{{else if (not (eq a b) c)}}y{{/if}}',
   ],
   invalid: [
     {
@@ -304,7 +305,7 @@ hbsRuleTester.run('template-no-negated-condition', rule, {
     },
     {
       code: '{{#unless (not (not condition))}}<img>{{else if (not (not condition))}}<input>{{/unless}}',
-      output: '{{#unless condition}}<img>{{else if (not (not condition))}}<input>{{/unless}}',
+      output: '{{#unless condition}}<img>{{else if condition}}<input>{{/unless}}',
       errors: [
         { message: 'Simplify unnecessary negation of helper.' },
         { message: 'Simplify unnecessary negation of helper.' },
@@ -312,7 +313,7 @@ hbsRuleTester.run('template-no-negated-condition', rule, {
     },
     {
       code: '{{#unless (not (gt c 10))}}<img>{{else if (not (lt c 5))}}<input>{{/unless}}',
-      output: '{{#unless (lte c 10)}}<img>{{else if (not (lt c 5))}}<input>{{/unless}}',
+      output: '{{#unless (lte c 10)}}<img>{{else if (gte c 5)}}<input>{{/unless}}',
       errors: [
         { message: 'Simplify unnecessary negation of helper.' },
         { message: 'Simplify unnecessary negation of helper.' },
@@ -445,7 +446,7 @@ hbsRuleTester.run('template-no-negated-condition', rule, {
     {
       // unless ... else if with fixable helpers — two errors with simplifyHelpers: true
       code: '{{#unless (not (gt c 10))}}<img>{{else if (not (lt c 5))}}<input>{{/unless}}',
-      output: '{{#unless (lte c 10)}}<img>{{else if (not (lt c 5))}}<input>{{/unless}}',
+      output: '{{#unless (lte c 10)}}<img>{{else if (gte c 5)}}<input>{{/unless}}',
       options: [{ simplifyHelpers: true }],
       errors: [{ messageId: 'negatedHelper' }, { messageId: 'negatedHelper' }],
     },
@@ -483,6 +484,65 @@ hbsRuleTester.run('template-no-negated-condition', rule, {
       code: '{{input class=(if (not (lte c 10)) "some-class" "other-class")}}',
       output: '{{input class=(if (gt c 10) "some-class" "other-class")}}',
       options: [{ simplifyHelpers: true }],
+      errors: [{ messageId: 'negatedHelper' }],
+    },
+
+    // ******************************************
+    // The code around the condition stays as it is
+    // ******************************************
+    {
+      code: '{{~#if (not a)~}} x {{~/if~}}',
+      output: '{{~#unless a~}} x {{~/unless~}}',
+      errors: [{ messageId: 'useUnless' }],
+    },
+    {
+      code: '{{#unless (not a)}}x{{/unless~}}',
+      output: '{{#if a}}x{{/if~}}',
+      errors: [{ messageId: 'useIf' }],
+    },
+    {
+      code: '{{~#if (not a)}}x{{else}}y{{/if~}}',
+      output: '{{~#if a}}y{{else}}x{{/if~}}',
+      errors: [{ messageId: 'flipIf' }],
+    },
+    {
+      code: '{{#if (not a)~}} x {{else}} y {{/if}}',
+      output: null,
+      errors: [{ messageId: 'flipIf' }],
+    },
+    {
+      code: '{{#if (not a)}}x{{else let b as |c|}}{{c}}{{/if}}',
+      output: null,
+      errors: [{ messageId: 'flipIf' }],
+    },
+    {
+      code: '{{#if (not a)}}{{else}}y{{/if}}',
+      output: '{{#if a}}y{{else}}{{/if}}',
+      errors: [{ messageId: 'flipIf' }],
+    },
+    {
+      code: '{{#if (not a)}}x{{! one }}{{else}}{{! two }}y{{/if}}',
+      output: '{{#if a}}{{! two }}y{{else}}x{{! one }}{{/if}}',
+      errors: [{ messageId: 'flipIf' }],
+    },
+    {
+      code: '{{{if (not a) b c}}}',
+      output: '{{{if a c b}}}',
+      errors: [{ messageId: 'flipIf' }],
+    },
+    {
+      code: '{{{unless (not a) b c}}}',
+      output: '{{{if a b c}}}',
+      errors: [{ messageId: 'useIf' }],
+    },
+    {
+      code: '{{#if (not (eq\n  a\n  b\n))}}x{{/if}}',
+      output: '{{#if (not-eq\n  a\n  b\n)}}x{{/if}}',
+      errors: [{ messageId: 'negatedHelper' }],
+    },
+    {
+      code: '{{#if (not (eq a "$&"))}}x{{/if}}',
+      output: '{{#if (not-eq a "$&")}}x{{/if}}',
       errors: [{ messageId: 'negatedHelper' }],
     },
   ],
