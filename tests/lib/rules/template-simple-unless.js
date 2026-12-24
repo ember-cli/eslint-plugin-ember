@@ -499,5 +499,65 @@ hbsRuleTester.run('template-simple-unless', rule, {
       options: [{ denylist: ['one'], maxHelpers: -1 }],
       errors: [{ messageId: 'withHelper' }],
     },
+    // whitespace control
+    {
+      code: '{{~#unless (eq a b)~}} x {{~/unless~}}',
+      output: '{{~#if (not (eq a b))~}} x {{~/if~}}',
+      options: [{ maxHelpers: 0 }],
+      errors: [{ messageId: 'withHelper' }],
+    },
+    {
+      code: '{{~unless (not a) b~}}',
+      output: '{{~if a b~}}',
+      options: [{ maxHelpers: 0 }],
+      errors: [{ messageId: 'withHelper' }],
+    },
+    {
+      code: '{{~#unless a}}x{{else}}y{{/unless~}}',
+      output: '{{~#if a}}y{{else}}x{{/if~}}',
+      errors: [{ messageId: 'followingElseBlock' }],
+    },
+    {
+      code: '{{#unless a~}} x {{else}} y {{/unless}}',
+      output: null,
+      errors: [{ messageId: 'followingElseBlock' }],
+    },
+    // triple curlies
+    {
+      code: '{{{unless (not a) b c}}}',
+      output: '{{{if a b c}}}',
+      options: [{ maxHelpers: 0 }],
+      errors: [{ messageId: 'withHelper' }],
+    },
+    // `{{else unless}}` has no closing tag of its own
+    {
+      code: '{{#unless a}}x{{else unless (eq a b)}}y{{/unless}}',
+      output: '{{#unless a}}x{{else if (not (eq a b))}}y{{/unless}}',
+      options: [{ maxHelpers: 0 }],
+      errors: [{ messageId: 'followingElseBlock' }, { messageId: 'withHelper' }],
+    },
+    {
+      code: '{{#let a as |b|}}x{{else unless b}}y{{else}}z{{/let}}',
+      output: '{{#let a as |b|}}x{{else if b}}z{{else}}y{{/let}}',
+      errors: [{ messageId: 'asElseUnlessBlock' }, { messageId: 'followingElseBlock' }],
+    },
+    {
+      code: '{{#unless a}}x{{else let b as |c|}}{{c}}{{/unless}}',
+      output: null,
+      errors: [{ messageId: 'followingElseBlock' }],
+    },
+    // empty body
+    {
+      code: '{{#unless a}}{{else}}y{{/unless}}',
+      output: '{{#if a}}y{{else}}{{/if}}',
+      errors: [{ messageId: 'followingElseBlock' }],
+    },
+    // `$&` in the condition
+    {
+      code: '{{unless (eq a "$&") b}}',
+      output: '{{if (not (eq a "$&")) b}}',
+      options: [{ maxHelpers: 0 }],
+      errors: [{ messageId: 'withHelper' }],
+    },
   ],
 });
