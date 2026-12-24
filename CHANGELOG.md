@@ -1,5 +1,16 @@
 # Changelog
 
+## Release (2026-12-24)
+
+* eslint-plugin-ember 13.12.1 (patch)
+
+#### :bug: Bug Fix
+* `eslint-plugin-ember`
+  * [#2944](https://github.com/ember-cli/eslint-plugin-ember/pull/2944) fix(template-no-html-comments): keep the template valid when the comment contains a mustache ([@Kelpy2004](https://github.com/Kelpy2004))
+
+#### Committers: 1
+- Aryan Katiyar ([@Kelpy2004](https://github.com/Kelpy2004))
+
 ## Release (2026-12-23)
 
 * eslint-plugin-ember 13.12.0 (minor)
