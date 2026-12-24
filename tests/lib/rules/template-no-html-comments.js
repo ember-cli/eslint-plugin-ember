@@ -72,5 +72,26 @@ hbsRuleTester.run('template-no-html-comments', rule, {
       output: '{{!comment here}}',
       errors: [{ messageId: 'noHtmlComments' }],
     },
+    // a mustache in the comment would end `{{! }}`
+    {
+      code: '<!-- <p>{{foo}}</p> -->',
+      output: '{{!-- <p>{{foo}}</p> --}}',
+      errors: [{ messageId: 'noHtmlComments' }],
+    },
+    {
+      code: '<!--{a}-->',
+      output: '{{!--{a}--}}',
+      errors: [{ messageId: 'noHtmlComments' }],
+    },
+    {
+      code: '<!---- a -->',
+      output: '{{!---- a --}}',
+      errors: [{ messageId: 'noHtmlComments' }],
+    },
+    {
+      code: '<!-- {{!-- a --}} -->',
+      output: null,
+      errors: [{ messageId: 'noHtmlComments' }],
+    },
   ],
 });
