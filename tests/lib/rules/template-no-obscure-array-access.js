@@ -193,3 +193,86 @@ hbsRuleTester.run('template-no-obscure-array-access', rule, {
     },
   ],
 });
+
+ruleTester.run('template-no-obscure-array-access (gjs/gts)', rule, {
+  valid: [],
+  invalid: [
+    // `get` is not a keyword in gjs/gts, so the autofix imports it
+    {
+      filename: 'test.gjs',
+      code: '<template>{{@list.[0].name}}</template>',
+      output: `import { get } from '@ember/helper';
+<template>{{get @list "0.name"}}</template>`,
+      errors: [{ messageId: 'noObscureArrayAccess' }],
+    },
+    {
+      filename: 'test.gts',
+      code: `import { hash } from '@ember/helper';
+const Foo = <template>{{yield (hash first=@list.[0])}}</template>;`,
+      output: `import { get } from '@ember/helper';
+import { hash } from '@ember/helper';
+const Foo = <template>{{yield (hash first=(get @list "0"))}}</template>;`,
+      errors: [{ messageId: 'noObscureArrayAccess' }],
+    },
+    // `get` is already imported
+    {
+      filename: 'test.gjs',
+      code: `import { get } from '@ember/helper';
+<template>{{@list.[0]}} {{@list.[1]}}</template>`,
+      output: `import { get } from '@ember/helper';
+<template>{{get @list "0"}} {{get @list "1"}}</template>`,
+      errors: [{ messageId: 'noObscureArrayAccess' }, { messageId: 'noObscureArrayAccess' }],
+    },
+    {
+      filename: 'test.gjs',
+      code: `import { get as read } from '@ember/helper';
+<template>{{@list.[0]}}</template>`,
+      output: `import { get as read } from '@ember/helper';
+<template>{{read @list "0"}}</template>`,
+      errors: [{ messageId: 'noObscureArrayAccess' }],
+    },
+    // the name of the helper means something else here
+    {
+      filename: 'test.gjs',
+      code: `import { get } from '@ember/object';
+<template>{{@list.[0]}}</template>`,
+      output: null,
+      errors: [{ messageId: 'noObscureArrayAccess' }],
+    },
+    {
+      filename: 'test.gjs',
+      code: `import { get } from '@ember/helper';
+<template>{{#let @user as |get|}}{{get.name}} {{@list.[0]}}{{/let}}</template>`,
+      output: null,
+      errors: [{ messageId: 'noObscureArrayAccess' }],
+    },
+  ],
+});
+
+hbsRuleTester.run('template-no-obscure-array-access (curlies and calls)', rule, {
+  valid: [],
+  invalid: [
+    // keeps `{{{` and `~`
+    {
+      code: '{{{this.posts.[0].body}}}',
+      output: '{{{get this.posts "0.body"}}}',
+      errors: [{ messageId: 'noObscureArrayAccess' }],
+    },
+    {
+      code: '<b> {{~this.posts.[0].title~}} </b>',
+      output: '<b> {{~get this.posts "0.title"~}} </b>',
+      errors: [{ messageId: 'noObscureArrayAccess' }],
+    },
+    // the value is called, and `{{(get ...) 1}}` does not compile
+    ...[
+      '{{this.formats.[0].run 1}}',
+      '{{this.formats.[0].run value=1}}',
+      '{{foo (this.formats.[0].run 1)}}',
+      '{{#this.formats.[0].run}}text{{/this.formats.[0].run}}',
+    ].map((code) => ({
+      code,
+      output: null,
+      errors: [{ messageId: 'noObscureArrayAccess' }],
+    })),
+  ],
+});
