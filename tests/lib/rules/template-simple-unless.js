@@ -552,6 +552,11 @@ hbsRuleTester.run('template-simple-unless', rule, {
       output: '{{#if a}}y{{else}}{{/if}}',
       errors: [{ messageId: 'followingElseBlock' }],
     },
+    {
+      code: '{{#unless a key="}}"}}{{else}}y{{/unless}}',
+      output: '{{#if a key="}}"}}y{{else}}{{/if}}',
+      errors: [{ messageId: 'followingElseBlock' }],
+    },
     // `$&` in the condition
     {
       code: '{{unless (eq a "$&") b}}',
