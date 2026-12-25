@@ -521,6 +521,11 @@ hbsRuleTester.run('template-no-negated-condition', rule, {
       errors: [{ messageId: 'flipIf' }],
     },
     {
+      code: '{{#if (not a) key="}}"}}{{else}}y{{/if}}',
+      output: '{{#if a key="}}"}}y{{else}}{{/if}}',
+      errors: [{ messageId: 'flipIf' }],
+    },
+    {
       code: '{{#if (not a)}}x{{! one }}{{else}}{{! two }}y{{/if}}',
       output: '{{#if a}}{{! two }}y{{else}}x{{! one }}{{/if}}',
       errors: [{ messageId: 'flipIf' }],
