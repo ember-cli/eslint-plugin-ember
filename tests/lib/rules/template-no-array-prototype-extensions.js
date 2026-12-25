@@ -115,5 +115,30 @@ ruleTester.run('template-no-array-prototype-extensions', rule, {
       output: null,
       errors: [{ messageId: 'lastObject' }],
     },
+    // `get` is not a keyword in gjs/gts, so the autofix imports it
+    {
+      filename: 'test.gjs',
+      code: '<template>{{this.items.firstObject.name}}</template>',
+      output: `import { get } from '@ember/helper';
+<template>{{get this.items "0.name"}}</template>`,
+      errors: [{ messageId: 'firstObject' }],
+    },
+    // firstObject — keeps `{{{` and `~`
+    {
+      code: '<template>{{{this.posts.firstObject.body}}}</template>',
+      output: '<template>{{{get this.posts "0.body"}}}</template>',
+      errors: [{ messageId: 'firstObject' }],
+    },
+    {
+      code: '<template><b> {{~this.posts.firstObject.title~}} </b></template>',
+      output: '<template><b> {{~get this.posts "0.title"~}} </b></template>',
+      errors: [{ messageId: 'firstObject' }],
+    },
+    // firstObject — the value is called, so `get` can not replace it
+    {
+      code: '<template>{{this.formats.firstObject.run 1}}</template>',
+      output: null,
+      errors: [{ messageId: 'firstObject' }],
+    },
   ],
 });

@@ -46,6 +46,8 @@ This rule disallows using Ember Array prototype extensions in templates:
 ### Correct ✅
 
 ```gjs
+import { get } from '@ember/helper';
+
 <template>
   {{get this.items 0}}
 </template>
