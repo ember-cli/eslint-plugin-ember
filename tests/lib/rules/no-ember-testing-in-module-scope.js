@@ -36,6 +36,23 @@ ruleTester.run('no-ember-testing-in-module-scope', rule, {
           }
         });
       `,
+    `
+        import Ember from 'ember';
+
+        Ember.testing = true;
+      `,
+    `
+        import Ember from 'ember';
+
+        Ember.testing ||= true;
+      `,
+    `
+        import FooEmber from 'ember';
+
+        test('it reports errors', () => {
+          FooEmber.testing = false;
+        });
+      `,
     'foo.testing = true;',
     'const { testing } = FooBar;',
     'const testing = FooBar.testing',
@@ -92,6 +109,12 @@ ruleTester.run('no-ember-testing-in-module-scope', rule, {
       code: 'const IS_TESTING = Ember.testing;',
       output: null,
       errors: [{ message: ERROR_MESSAGES[1] }, { message: ERROR_MESSAGES[0] }],
+    },
+    {
+      // Only the read on the right-hand side is reported.
+      code: 'Ember.testing = !Ember.testing;',
+      output: null,
+      errors: [{ message: ERROR_MESSAGES[0], type: 'MemberExpression', column: 18 }],
     },
     {
       code: 'const { testing } = Ember;',

@@ -76,3 +76,14 @@ export default Service.extend({
   },
 });
 ```
+
+Setting `Ember.testing` is allowed:
+
+```js
+import Ember from 'ember';
+
+test('it handles errors outside of testing mode', function (assert) {
+  Ember.testing = false;
+  // ...
+});
+```
