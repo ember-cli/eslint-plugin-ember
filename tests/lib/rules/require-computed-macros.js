@@ -294,5 +294,119 @@ ruleTester.run('require-computed-macros', rule, {
       output: "class Test { @computed.mapBy('children', 'age') someProp }",
       errors: [{ message: ERROR_MESSAGE_MAP_BY, type: 'MethodDefinition' }],
     },
+
+    // Comments are moved above the property, class member or statement:
+    {
+      code: `export default Component.extend({
+  someComputedProperty: computed('someKey', function() {
+    // My comment
+    return this.someKey;
+    // My other comment
+  }),
+});`,
+      output: `export default Component.extend({
+  // My comment
+  // My other comment
+  someComputedProperty: computed.reads('someKey'),
+});`,
+      errors: [{ message: ERROR_MESSAGE_READS, type: 'CallExpression' }],
+    },
+    {
+      code: `export default Component.extend({
+  a: computed('x', function() {
+    return this.x /* unit: ms */ > 5; // keep in sync
+  }),
+});`,
+      output: `export default Component.extend({
+  /* unit: ms */
+  // keep in sync
+  a: computed.gt('x', 5),
+});`,
+      errors: [{ message: ERROR_MESSAGE_GT, type: 'CallExpression' }],
+    },
+    {
+      code: `export default Component.extend({
+  a: computed('x', 'y', function() {
+    return (
+      // first
+      this.x &&
+      // second
+      this.y
+    );
+  }).readOnly(),
+});`,
+      output: `export default Component.extend({
+  // first
+  // second
+  a: computed.and('x', 'y').readOnly(),
+});`,
+      errors: [{ message: ERROR_MESSAGE_AND, type: 'CallExpression' }],
+    },
+    {
+      // A comment inside a copied argument stays where it is.
+      code: `export default Component.extend({
+  a: computed('x', function() {
+    return this.x.filterBy('k', /* moved */ { b: 1 /* kept */ });
+  }),
+});`,
+      output: `export default Component.extend({
+  /* moved */
+  a: computed.filterBy('x', 'k', { b: 1 /* kept */ }),
+});`,
+      errors: [{ message: ERROR_MESSAGE_FILTER_BY, type: 'CallExpression' }],
+    },
+    {
+      // A comment inside the member chain is not part of the dependent key.
+      code: `export default Component.extend({
+  a: computed('x.y', function() {
+    return this.x // comment
+      .y;
+  }),
+});`,
+      output: `export default Component.extend({
+  // comment
+  a: computed.reads('x.y'),
+});`,
+      errors: [{ message: ERROR_MESSAGE_READS, type: 'CallExpression' }],
+    },
+    {
+      // The comment must not end up between `return` and its value.
+      code: `function macro() {
+  return computed('x', function() {
+    // comment
+    return !this.x;
+  });
+}`,
+      output: `function macro() {
+  // comment
+  return computed.not('x');
+}`,
+      errors: [{ message: ERROR_MESSAGE_NOT, type: 'CallExpression' }],
+    },
+    {
+      code: `export const macro = computed('x', function() {
+  // comment
+  return this.x;
+});`,
+      output: `// comment
+export const macro = computed.reads('x');`,
+      errors: [{ message: ERROR_MESSAGE_READS, type: 'CallExpression' }],
+    },
+    {
+      // Decorator:
+      code: `class Test {
+  @computed('x')
+  get someProp() {
+    // comment
+    return this.x;
+  }
+}`,
+      options: [{ includeNativeGetters: true }],
+      output: `class Test {
+  // comment
+  @computed.reads('x') someProp
+}`,
+      errors: [{ message: ERROR_MESSAGE_READS, type: 'MethodDefinition' }],
+    },
   ].map(addComputedImport),
 });

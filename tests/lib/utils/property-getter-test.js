@@ -62,6 +62,10 @@ describe('nodeToDependentKey', () => {
     node = context.ast.body[0];
     expect(propertyGetterUtils.nodeToDependentKey(node, context)).toBe('x.y');
 
+    context = new FauxContext('this.x // comment\n  ?.y');
+    node = context.ast.body[0].expression;
+    expect(propertyGetterUtils.nodeToDependentKey(node, context)).toBe('x.y');
+
     context = new FauxContext('this.get("x")');
     node = context.ast.body[0].expression;
     expect(propertyGetterUtils.nodeToDependentKey(node, context)).toBe('x');
