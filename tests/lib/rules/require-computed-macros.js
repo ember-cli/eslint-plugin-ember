@@ -117,46 +117,48 @@ ruleTester.run('require-computed-macros', rule, {
     // READS
     {
       code: 'computed(function() { return this.x; })',
-      output: "computed.reads('x')",
+      output: "import { reads } from '@ember/object/computed';\nreads('x')",
       errors: [{ message: ERROR_MESSAGE_READS, type: 'CallExpression' }],
     },
     {
       code: "import Ember from 'ember'; Ember.computed(function() { return this.x; })",
-      output: "import Ember from 'ember'; computed.reads('x')",
+      output:
+        "import Ember from 'ember';\nimport { reads } from '@ember/object/computed'; reads('x')",
       errors: [{ message: ERROR_MESSAGE_READS, type: 'CallExpression' }],
     },
     {
       code: 'computed(function() { return this.x.y; })', // Nested path.
-      output: "computed.reads('x.y')",
+      output: "import { reads } from '@ember/object/computed';\nreads('x.y')",
       errors: [{ message: ERROR_MESSAGE_READS, type: 'CallExpression' }],
     },
     {
       code: "computed(function() { return this.get('x.y'); })", // this.get()
-      output: "computed.reads('x.y')",
+      output: "import { reads } from '@ember/object/computed';\nreads('x.y')",
       errors: [{ message: ERROR_MESSAGE_READS, type: 'CallExpression' }],
     },
     {
       code: "computed('x', function() { return this.x; })", // With dependent key.
-      output: "computed.reads('x')",
+      output: "import { reads } from '@ember/object/computed';\nreads('x')",
       errors: [{ message: ERROR_MESSAGE_READS, type: 'CallExpression' }],
     },
     {
       // Optional chaining.
       code: 'computed(function() { return this.x?.y?.z; })',
-      output: "computed.reads('x.y.z')",
+      output: "import { reads } from '@ember/object/computed';\nreads('x.y.z')",
       errors: [{ message: ERROR_MESSAGE_READS, type: 'CallExpression' }],
     },
     {
       // Optional chaining unnecessarily used on `this`.
       code: 'computed(function() { return this?.x?.y?.z; })',
-      output: "computed.reads('x.y.z')",
+      output: "import { reads } from '@ember/object/computed';\nreads('x.y.z')",
       errors: [{ message: ERROR_MESSAGE_READS, type: 'CallExpression' }],
     },
     {
       // Decorator:
       code: "class Test { @computed('x') get someProp() { return this.x; } }",
       options: [{ includeNativeGetters: true }],
-      output: "class Test { @computed.reads('x') someProp }",
+      output:
+        "import { reads } from '@ember/object/computed';\nclass Test { @reads('x') someProp }",
       errors: [{ message: ERROR_MESSAGE_READS, type: 'MethodDefinition' }],
     },
 
@@ -170,129 +172,161 @@ ruleTester.run('require-computed-macros', rule, {
     // AND
     {
       code: 'computed(function() { return this.x && this.y; })',
-      output: "computed.and('x', 'y')",
+      output: "import { and } from '@ember/object/computed';\nand('x', 'y')",
       errors: [{ message: ERROR_MESSAGE_AND, type: 'CallExpression' }],
     },
     {
       code: 'computed(function() { return this.x && this.y && this.z; })', // Three parts.
-      output: "computed.and('x', 'y', 'z')",
+      output: "import { and } from '@ember/object/computed';\nand('x', 'y', 'z')",
       errors: [{ message: ERROR_MESSAGE_AND, type: 'CallExpression' }],
     },
     {
       code: 'computed(function() { return this.x && this.y.z && this.w; })', // Three parts with a nested path.
-      output: "computed.and('x', 'y.z', 'w')",
+      output: "import { and } from '@ember/object/computed';\nand('x', 'y.z', 'w')",
       errors: [{ message: ERROR_MESSAGE_AND, type: 'CallExpression' }],
     },
     {
       code: "computed(function() { return this.get('x') && this.get('y.z') && this.w; })", // Three parts with a nested path (and this.get).
-      output: "computed.and('x', 'y.z', 'w')",
+      output: "import { and } from '@ember/object/computed';\nand('x', 'y.z', 'w')",
       errors: [{ message: ERROR_MESSAGE_AND, type: 'CallExpression' }],
     },
     {
       // Optional chaining.
       code: 'computed(function() { return this.x?.y && this.z; })',
-      output: "computed.and('x.y', 'z')",
+      output: "import { and } from '@ember/object/computed';\nand('x.y', 'z')",
       errors: [{ message: ERROR_MESSAGE_AND, type: 'CallExpression' }],
     },
     {
       // Decorator:
       code: 'class Test { @computed() get someProp() { return this.x && this.y; } }',
       options: [{ includeNativeGetters: true }],
-      output: "class Test { @computed.and('x', 'y') someProp }",
+      output:
+        "import { and } from '@ember/object/computed';\nclass Test { @and('x', 'y') someProp }",
       errors: [{ message: ERROR_MESSAGE_AND, type: 'MethodDefinition' }],
     },
 
     // OR
     {
       code: 'computed(function() { return this.x || this.y; })',
-      output: "computed.or('x', 'y')",
+      output: "import { or } from '@ember/object/computed';\nor('x', 'y')",
       errors: [{ message: ERROR_MESSAGE_OR, type: 'CallExpression' }],
     },
 
     // GT
     {
       code: 'computed(function() { return this.x > 123; })',
-      output: "computed.gt('x', 123)",
+      output: "import { gt } from '@ember/object/computed';\ngt('x', 123)",
       errors: [{ message: ERROR_MESSAGE_GT, type: 'CallExpression' }],
     },
     {
       // Optional chaining:
       code: 'computed(function() { return this.x?.y > 123; })',
-      output: "computed.gt('x.y', 123)",
+      output: "import { gt } from '@ember/object/computed';\ngt('x.y', 123)",
       errors: [{ message: ERROR_MESSAGE_GT, type: 'CallExpression' }],
     },
     {
       // Decorator:
       code: 'class Test { @computed() get someProp() { return this.x > 123; } }',
       options: [{ includeNativeGetters: true }],
-      output: "class Test { @computed.gt('x', 123) someProp }",
+      output: "import { gt } from '@ember/object/computed';\nclass Test { @gt('x', 123) someProp }",
       errors: [{ message: ERROR_MESSAGE_GT, type: 'MethodDefinition' }],
     },
 
     // GTE
     {
       code: 'computed(function() { return this.x >= 123; })',
-      output: "computed.gte('x', 123)",
+      output: "import { gte } from '@ember/object/computed';\ngte('x', 123)",
       errors: [{ message: ERROR_MESSAGE_GTE, type: 'CallExpression' }],
     },
 
     // LT
     {
       code: 'computed(function() { return this.x < 123; })',
-      output: "computed.lt('x', 123)",
+      output: "import { lt } from '@ember/object/computed';\nlt('x', 123)",
       errors: [{ message: ERROR_MESSAGE_LT, type: 'CallExpression' }],
     },
 
     // LTE
     {
       code: 'computed(function() { return this.x <= 123; })',
-      output: "computed.lte('x', 123)",
+      output: "import { lte } from '@ember/object/computed';\nlte('x', 123)",
       errors: [{ message: ERROR_MESSAGE_LTE, type: 'CallExpression' }],
     },
 
     // NOT
     {
       code: 'computed(function() { return !this.x; })',
-      output: "computed.not('x')",
+      output: "import { not } from '@ember/object/computed';\nnot('x')",
       errors: [{ message: ERROR_MESSAGE_NOT, type: 'CallExpression' }],
     },
 
     // EQUAL
     {
       code: 'computed(function() { return this.x === 123; })',
-      output: "computed.equal('x', 123)",
+      output: "import { equal } from '@ember/object/computed';\nequal('x', 123)",
       errors: [{ message: ERROR_MESSAGE_EQUAL, type: 'CallExpression' }],
     },
     {
       code: "computed(function() { return this.get('x') === 123; })", // this.get()
-      output: "computed.equal('x', 123)",
+      output: "import { equal } from '@ember/object/computed';\nequal('x', 123)",
       errors: [{ message: ERROR_MESSAGE_EQUAL, type: 'CallExpression' }],
     },
 
     // FILTERBY
     {
       code: "computed(function() { return this.chores.filterBy('done', true); })",
-      output: "computed.filterBy('chores', 'done', true)",
+      output:
+        "import { filterBy } from '@ember/object/computed';\nfilterBy('chores', 'done', true)",
       errors: [{ message: ERROR_MESSAGE_FILTER_BY, type: 'CallExpression' }],
     },
 
     // MAPBY
     {
       code: "computed(function() { return this.children.mapBy('age'); })",
-      output: "computed.mapBy('children', 'age')",
+      output: "import { mapBy } from '@ember/object/computed';\nmapBy('children', 'age')",
       errors: [{ message: ERROR_MESSAGE_MAP_BY, type: 'CallExpression' }],
     },
     {
       code: "computed(function() { return this.nested.children.mapBy('age'); })",
-      output: "computed.mapBy('nested.children', 'age')",
+      output: "import { mapBy } from '@ember/object/computed';\nmapBy('nested.children', 'age')",
       errors: [{ message: ERROR_MESSAGE_MAP_BY, type: 'CallExpression' }],
     },
     {
       // Decorator:
       code: "class Test { @computed() get someProp() { return this.children.mapBy('age'); } }",
       options: [{ includeNativeGetters: true }],
-      output: "class Test { @computed.mapBy('children', 'age') someProp }",
+      output:
+        "import { mapBy } from '@ember/object/computed';\nclass Test { @mapBy('children', 'age') someProp }",
       errors: [{ message: ERROR_MESSAGE_MAP_BY, type: 'MethodDefinition' }],
     },
   ].map(addComputedImport),
+});
+
+ruleTester.run('require-computed-macros (macro imports)', rule, {
+  valid: [],
+  invalid: [
+    // Macro imports that already exist or clash with another binding.
+    {
+      code: "import { computed } from '@ember/object';\nimport { reads as alias } from '@ember/object/computed';\ncomputed(function() { return this.x; })",
+      output:
+        "import { computed } from '@ember/object';\nimport { reads as alias } from '@ember/object/computed';\nalias('x')",
+      errors: [{ message: ERROR_MESSAGE_READS, type: 'CallExpression' }],
+    },
+    {
+      code: "import { computed } from '@ember/object';\nimport { and } from '@ember/object/computed';\ncomputed(function() { return this.x; })",
+      output:
+        "import { computed } from '@ember/object';\nimport { and, reads } from '@ember/object/computed';\nreads('x')",
+      errors: [{ message: ERROR_MESSAGE_READS, type: 'CallExpression' }],
+    },
+    {
+      code: "import { computed } from '@ember/object';\nimport { not } from 'other';\ncomputed(function() { return !this.x; })",
+      output: null,
+      errors: [{ message: ERROR_MESSAGE_NOT, type: 'CallExpression' }],
+    },
+    {
+      code: "import { computed } from '@ember/object';\nfunction f(reads) { return computed(function() { return this.x; }); }",
+      output: null,
+      errors: [{ message: ERROR_MESSAGE_READS, type: 'CallExpression' }],
+    },
+  ],
 });
