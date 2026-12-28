@@ -1381,6 +1381,102 @@ import { get as g } from '@custom/object';
       output: null,
       errors: [{ messageId: 'main', type: 'CallExpression' }],
     },
+    // The callback parameters should not shadow names used in the arguments
+    {
+      code: 'something.without(item)',
+      output:
+        '(something.indexOf(item) > -1 ? something.filter(item2 => item2 !== item) : something)',
+      errors: [{ messageId: 'main', type: 'CallExpression' }],
+    },
+    {
+      code: "something.findBy('id', item.id)",
+      output: `import { get } from '@ember/object';
+something.find(item2 => get(item2, 'id') === item.id)`,
+      errors: [{ messageId: 'main', type: 'CallExpression' }],
+    },
+    {
+      code: "something.filterBy('id', item || item2)",
+      output: `import { get } from '@ember/object';
+something.filter(item3 => get(item3, 'id') === (item || item2))`,
+      errors: [{ messageId: 'main', type: 'CallExpression' }],
+    },
+    {
+      code: "something.rejectBy('id', isNew ? null : id)",
+      output: `import { get } from '@ember/object';
+something.filter(item => get(item, 'id') !== (isNew ? null : id))`,
+      errors: [{ messageId: 'main', type: 'CallExpression' }],
+    },
+    {
+      code: 'something.mapBy(item)',
+      output: `import { get } from '@ember/object';
+something.map(item2 => get(item2, item))`,
+      errors: [{ messageId: 'main', type: 'CallExpression' }],
+    },
+    {
+      code: "something.invoke('update', item)",
+      output: "something.map(item2 => item2['update']?.(item))",
+      errors: [{ messageId: 'main', type: 'CallExpression' }],
+    },
+    {
+      code: "something.setEach('parent', item)",
+      output: `import { set } from '@ember/object';
+something.forEach(item2 => set(item2, 'parent', item))`,
+      errors: [{ messageId: 'main', type: 'CallExpression' }],
+    },
+    {
+      code: 'something.sortBy(a)',
+      output: `import { get } from '@ember/object';
+import { compare } from '@ember/utils';
+[...something].sort((a2, b) => compare(get(a2, a), get(b, a)))`,
+      errors: [{ messageId: 'main', type: 'CallExpression' }],
+    },
+    {
+      code: 'ind.objectsAt(1, 2)',
+      output: '[1, 2].map((ind2) => ind[ind2])',
+      errors: [{ messageId: 'main', type: 'CallExpression' }],
+    },
+    {
+      code: 'something.reject(args)',
+      output: 'something.filter(function(...args2) { return !(args).apply(this, args2); })',
+      errors: [{ messageId: 'main', type: 'CallExpression' }],
+    },
+    {
+      code: "async () => something.findBy('id', await getId())",
+      output: null,
+      errors: [{ messageId: 'main', type: 'CallExpression' }],
+    },
+    {
+      code: 'something.uniqBy(item)',
+      output: `import { get } from '@ember/object';
+something.reduce(([uniqArr, itemsSet, getterFn], item) => {
+          const val = getterFn(item);
+          if (!itemsSet.has(val)) {
+            itemsSet.add(val);
+            uniqArr.push(item);
+          }
+          return [uniqArr, itemsSet, getterFn];
+        }, [[], new Set(), typeof item === 'function' ? item : (item2) => get(item2, item)])[0]`,
+      errors: [{ messageId: 'main', type: 'CallExpression' }],
+    },
+    {
+      code: 'something.without(a || b)',
+      output:
+        '(something.indexOf(a || b) > -1 ? something.filter(item => item !== (a || b)) : something)',
+      errors: [{ messageId: 'main', type: 'CallExpression' }],
+    },
+    {
+      code: "something.uniqBy(key || 'id')",
+      output: `import { get } from '@ember/object';
+something.reduce(([uniqArr, itemsSet, getterFn], item) => {
+          const val = getterFn(item);
+          if (!itemsSet.has(val)) {
+            itemsSet.add(val);
+            uniqArr.push(item);
+          }
+          return [uniqArr, itemsSet, getterFn];
+        }, [[], new Set(), typeof (key || 'id') === 'function' ? key || 'id' : (item) => get(item, key || 'id')])[0]`,
+      errors: [{ messageId: 'main', type: 'CallExpression' }],
+    },
     {
       code: 'something.without(1)',
       output: '(something.indexOf(1) > -1 ? something.filter(item => item !== 1) : something)',
