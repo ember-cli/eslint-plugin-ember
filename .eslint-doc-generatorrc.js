@@ -11,6 +11,7 @@ module.exports = {
     ['recommended-gjs', '![gjs logo](/docs/svgs/gjs.svg)'],
     ['recommended-gts', '![gts logo](/docs/svgs/gts.svg)'],
     ['template-lint-migration', '📋'],
+    ['v14-alpha', '🧪'],
   ],
   ruleDocSectionInclude: ['Examples'],
   ruleDocTitleFormat: 'prefix-name',

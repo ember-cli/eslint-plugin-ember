@@ -7,6 +7,7 @@ const recommended = require('../lib/config-legacy/recommended');
 const recommendedGjs = require('../lib/config-legacy/recommended-gjs');
 const recommendedGts = require('../lib/config-legacy/recommended-gts');
 const templateLintMigration = require('../lib/config-legacy/template-lint-migration');
+const v14Alpha = require('../lib/config-legacy/v14-alpha');
 
 describe('plugin exports', () => {
   describe('utils', () => {
@@ -23,6 +24,7 @@ describe('plugin exports', () => {
         'recommended-gjs': recommendedGjs,
         'recommended-gts': recommendedGts,
         'template-lint-migration': templateLintMigration,
+        'v14-alpha': v14Alpha,
       });
     });
   });

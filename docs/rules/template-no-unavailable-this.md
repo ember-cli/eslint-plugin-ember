@@ -1,5 +1,7 @@
 # ember/template-no-unavailable-this
 
+💼 This rule is enabled in the 🧪 `v14-alpha` [config](https://github.com/ember-cli/eslint-plugin-ember#-configurations).
+
 <!-- end auto-generated rule header -->
 
 Disallow `this` in templates that are not inside a class or function.
