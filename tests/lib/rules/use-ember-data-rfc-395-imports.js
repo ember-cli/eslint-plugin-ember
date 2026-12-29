@@ -94,6 +94,22 @@ ruleTester.run('use-ember-data-rfc-395-imports', rule, {
     },
     {
       code: `import DS from 'ember-data';
+        const { Model, ...rest } = DS;
+      `,
+      output: null,
+      errors: [
+        {
+          message,
+          type: 'ImportDeclaration',
+        },
+        {
+          message: "Use `import Model from '@ember-data/model';` instead of using DS destructuring",
+          type: 'Property',
+        },
+      ],
+    },
+    {
+      code: `import DS from 'ember-data';
         const { Model, attr } = DS;
 
         export default Model.extend({

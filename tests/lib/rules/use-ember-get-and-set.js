@@ -217,6 +217,12 @@ eslintTester.run('use-ember-get-and-set', rule, {
       errors: [{ message: 'Use get/set' }],
     },
     {
+      code: 'import Ember from "ember"; const { get, ...rest } = Ember; this.get("test")',
+      output: 'import Ember from "ember"; const { get, ...rest } = Ember; get(this, "test")',
+      parserOptions: { ecmaVersion: 2022, sourceType: 'module' },
+      errors: [{ message: 'Use get/set', line: 1 }],
+    },
+    {
       code: 'import Ember from "ember"; const { get } = Ember; controller.get("test")',
       output: 'import Ember from "ember"; const { get } = Ember; get(controller, "test")',
       parserOptions: { ecmaVersion: 2022, sourceType: 'module' },

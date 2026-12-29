@@ -32,6 +32,14 @@ ruleTester.run('no-controller-access-in-routes', rule, {
     `,
     `
       import Route from '@ember/routing/route';
+      export default class MyRoute extends Route {
+        model() {
+          const { foo, ...rest } = this;
+        }
+      }
+    `,
+    `
+      import Route from '@ember/routing/route';
       export default Route.extend({
         setupController(controller, ...args) {
           this._super(controller, ...args);
