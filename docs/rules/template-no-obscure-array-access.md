@@ -49,12 +49,16 @@ Examples of **incorrect** code for this rule:
 Examples of **correct** code for this rule:
 
 ```gjs
+import { get } from '@ember/helper';
+
 <template>
   <Foo @bar={{get @list '0'}} />
 </template>
 ```
 
 ```gjs
+import { get } from '@ember/helper';
+
 <template>
   {{get @list '1.name'}}
 </template>
