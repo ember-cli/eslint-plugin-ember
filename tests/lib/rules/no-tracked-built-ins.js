@@ -174,6 +174,76 @@ const map = trackedMap();`,
           },
         ],
       },
+
+      // Import that can't be rewritten: `new` has to stay as well
+      {
+        code: `import { tracked, TrackedArray } from 'tracked-built-ins';
+const arr = new TrackedArray([1, 2, 3]);`,
+        output: null,
+        errors: [
+          { message: ERROR_MESSAGE_IMPORT, type: 'ImportDeclaration' },
+          { messageId: 'newExpression', type: 'NewExpression' },
+        ],
+      },
+      {
+        code: `import TrackedBuiltins, { TrackedArray } from 'tracked-built-ins';
+const arr = new TrackedArray([1, 2, 3]);`,
+        output: null,
+        errors: [
+          { message: ERROR_MESSAGE_IMPORT, type: 'ImportDeclaration' },
+          { messageId: 'newExpression', type: 'NewExpression' },
+        ],
+      },
+
+      // The class is also used without `new`
+      {
+        code: `import { TrackedArray } from 'tracked-built-ins';
+const arr = new TrackedArray([1, 2, 3]);
+const isTracked = arr instanceof TrackedArray;`,
+        output: null,
+        errors: [
+          { message: ERROR_MESSAGE_IMPORT, type: 'ImportDeclaration' },
+          { messageId: 'newExpression', type: 'NewExpression' },
+        ],
+      },
+      {
+        code: `import { TrackedArray as TA } from 'tracked-built-ins';
+const arr = TA.from([1, 2, 3]);`,
+        output: null,
+        errors: [{ message: ERROR_MESSAGE_IMPORT, type: 'ImportDeclaration' }],
+      },
+      {
+        code: `import { TrackedMap } from 'tracked-built-ins';
+class Foo {
+  map: TrackedMap<string, number> = new TrackedMap();
+}`,
+        output: null,
+        parser: require.resolve('@typescript-eslint/parser'),
+        errors: [
+          { message: ERROR_MESSAGE_IMPORT, type: 'ImportDeclaration' },
+          { messageId: 'newExpression', type: 'NewExpression' },
+        ],
+      },
+
+      // The new name is already used for something else
+      {
+        code: `import { TrackedArray } from 'tracked-built-ins';
+function foo() {
+  const trackedArray = new TrackedArray([1, 2, 3]);
+  return trackedArray;
+}`,
+        output: null,
+        errors: [
+          { message: ERROR_MESSAGE_IMPORT, type: 'ImportDeclaration' },
+          { messageId: 'newExpression', type: 'NewExpression' },
+        ],
+      },
+      {
+        code: `import { trackedArray } from '@ember/reactive/collections';
+import { TrackedArray } from 'tracked-built-ins';`,
+        output: null,
+        errors: [{ message: ERROR_MESSAGE_IMPORT, type: 'ImportDeclaration' }],
+      },
     ],
   });
 });

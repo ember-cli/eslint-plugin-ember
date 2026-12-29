@@ -68,6 +68,8 @@ This rule provides automatic fixes via `--fix`. Running ESLint with the `--fix` 
 1. Replace `import { TrackedArray } from 'tracked-built-ins'` with `import { trackedArray } from '@ember/reactive/collections'`
 2. Replace `new TrackedArray(...)` with `trackedArray(...)`
 
+There is no automatic fix when the import has anything else in it (like `tracked`), when a class is also used without `new` (`instanceof`, a type), or when the new name is already taken.
+
 ## References
 
 - [RFC #1068: Built in tracking utilities for common collections](https://github.com/emberjs/rfcs/pull/1068)
