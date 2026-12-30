@@ -48,6 +48,15 @@ describe('collectObjectPatternBindings', () => {
     expect(collectedBindings).toStrictEqual(['foo']);
   });
 
+  it('ignores rest elements', () => {
+    const node = parseVariableDeclarator('const { $, ...rest } = Ember');
+    const collectedBindings = utils.collectObjectPatternBindings(node, {
+      Ember: ['$'],
+    });
+
+    expect(collectedBindings).toStrictEqual(['$']);
+  });
+
   it('collects multiple relevant bindings', () => {
     const node = parseVariableDeclarator('const { $: foo, computed } = Ember');
     const collectedBindings = utils.collectObjectPatternBindings(node, {

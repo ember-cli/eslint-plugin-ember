@@ -49,6 +49,7 @@ function generateUseCasesFor(propertyName) {
     `this.getProperties(['a', '${propertyName}.prop']);`,
     `const { a, b, ${propertyName} } = this;`,
     `let { c, ${propertyName} : prop, d } = this;`,
+    `const { ${propertyName}: other, ...rest } = this;`,
   ];
 }
 

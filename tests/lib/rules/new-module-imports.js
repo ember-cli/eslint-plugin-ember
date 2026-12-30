@@ -66,6 +66,26 @@ eslintTester.run('new-module-imports', rule, {
     {
       code: `import Ember from 'ember';
 
+        const { Component, computed: { alias, ...macros }, ...rest } = Ember;
+      `,
+      output: null,
+      parserOptions: { ecmaVersion: 2022, sourceType: 'module' },
+      errors: [
+        {
+          message:
+            "Use `import Component from '@ember/component';` instead of using Ember destructuring",
+          line: 3,
+        },
+        {
+          message:
+            "Use `import { alias } from '@ember/object/computed';` instead of using Ember destructuring",
+          line: 3,
+        },
+      ],
+    },
+    {
+      code: `import Ember from 'ember';
+
         const { Object: EmberObject } = Ember;
 
         export default Component.extend({});
