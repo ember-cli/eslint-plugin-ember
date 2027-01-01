@@ -59,6 +59,19 @@ hbsRuleTester.run('template-modifier-name-case', rule, {
     { filename: 'test.hbs', code: '<div {{(modifier "foo-bar")}}></div>' },
     { filename: 'test.hbs', code: '<div {{(if this.foo (modifier "foo-bar"))}}></div>' },
     { filename: 'test.hbs', code: '<div {{(modifier this.fooBar)}}></div>' },
+    // Modifiers reached through a path or a block param keep the name their author gave them
+    { filename: 'test.hbs', code: '<div {{this.myModifier}}></div>' },
+    { filename: 'test.hbs', code: '<div {{@onInsert}}></div>' },
+    { filename: 'test.hbs', code: '<div {{this.modifiers.didInsert}}></div>' },
+    { filename: 'test.hbs', code: '<div {{ui.trapFocus}}></div>' },
+    {
+      filename: 'test.hbs',
+      code: '{{#let (modifier "on" "click") as |onClick|}}<div {{onClick this.save}}></div>{{/let}}',
+    },
+    {
+      filename: 'test.hbs',
+      code: '<MyComponent as |trapFocus|><div {{trapFocus}}></div></MyComponent>',
+    },
   ],
   invalid: [
     {
@@ -84,6 +97,14 @@ hbsRuleTester.run('template-modifier-name-case', rule, {
       filename: 'test.hbs',
       code: '<a href="#" onclick={{amazingActionThing "foo"}} {{doSomething}}></a>',
       output: '<a href="#" onclick={{amazingActionThing "foo"}} {{do-something}}></a>',
+      errors: [{ messageId: 'dasherized' }],
+    },
+    // A block param only shadows the modifier name inside its own block
+    {
+      filename: 'test.hbs',
+      code: '<MyComponent as |trapFocus|><div {{trapFocus}}></div></MyComponent><div {{trapFocus}}></div>',
+      output:
+        '<MyComponent as |trapFocus|><div {{trapFocus}}></div></MyComponent><div {{trap-focus}}></div>',
       errors: [{ messageId: 'dasherized' }],
     },
     {
