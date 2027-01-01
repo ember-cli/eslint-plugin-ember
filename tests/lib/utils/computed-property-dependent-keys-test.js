@@ -34,6 +34,26 @@ describe('expandKey', () => {
       'foo.@each.bar2',
     ]);
     expect(cpdkUtils.expandKey('{foo,bar}')).toStrictEqual(['foo', 'bar']);
+
+    // Text after the braces is kept on every expanded key.
+    expect(cpdkUtils.expandKey('article.{comments,title}.innerProperty')).toStrictEqual([
+      'article.comments.innerProperty',
+      'article.title.innerProperty',
+    ]);
+    expect(cpdkUtils.expandKey('foo.{bar1,bar2}.@each.baz')).toStrictEqual([
+      'foo.bar1.@each.baz',
+      'foo.bar2.@each.baz',
+    ]);
+    expect(cpdkUtils.expandKey('foo.{bar1,bar2}.[]')).toStrictEqual(['foo.bar1.[]', 'foo.bar2.[]']);
+    expect(cpdkUtils.expandKey('{foo,bar}.baz')).toStrictEqual(['foo.baz', 'bar.baz']);
+
+    // Several brace groups in one key.
+    expect(cpdkUtils.expandKey('foo.{bar1,bar2}.{baz1,baz2}')).toStrictEqual([
+      'foo.bar1.baz1',
+      'foo.bar1.baz2',
+      'foo.bar2.baz1',
+      'foo.bar2.baz2',
+    ]);
   });
 });
 

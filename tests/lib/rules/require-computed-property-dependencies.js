@@ -60,6 +60,13 @@ ruleTester.run('require-computed-property-dependencies', rule, {
         return this.article.title + someFunction(this.article.comments.innerProperty);
       });
     `,
+    // Nesting after braces:
+    `
+      import Ember from 'ember';
+      Ember.computed('article.{comments,title}.innerProperty', function() {
+        return this.article.title.innerProperty + someFunction(this.article.comments.innerProperty);
+      });
+    `,
     // Braces but no nesting:
     `
       import Ember from 'ember';
