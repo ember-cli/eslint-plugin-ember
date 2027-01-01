@@ -1825,6 +1825,39 @@ describe('unwrapBraceExpressions', () => {
       'a.b.d.@each.foo',
     ]);
   });
+
+  it('should keep the text after the braces on every expanded key', () => {
+    expect(
+      emberUtils.unwrapBraceExpressions(['article.{comments,title}.innerProperty'])
+    ).toStrictEqual(['article.comments.innerProperty', 'article.title.innerProperty']);
+  });
+
+  it('should keep @each and array keys that follow the braces', () => {
+    expect(emberUtils.unwrapBraceExpressions(['foo.{bar,baz}.@each.qux'])).toStrictEqual([
+      'foo.bar.@each.qux',
+      'foo.baz.@each.qux',
+    ]);
+    expect(emberUtils.unwrapBraceExpressions(['foo.{bar,baz}.[]'])).toStrictEqual([
+      'foo.bar.[]',
+      'foo.baz.[]',
+    ]);
+  });
+
+  it('should unwrap several brace groups in one key', () => {
+    expect(emberUtils.unwrapBraceExpressions(['foo.{bar,baz}.{qux,quux}'])).toStrictEqual([
+      'foo.bar.qux',
+      'foo.bar.quux',
+      'foo.baz.qux',
+      'foo.baz.quux',
+    ]);
+  });
+
+  it('should unwrap a leading brace group with a prefixless key', () => {
+    expect(emberUtils.unwrapBraceExpressions(['{foo,bar}.baz'])).toStrictEqual([
+      'foo.baz',
+      'bar.baz',
+    ]);
+  });
 });
 
 describe('hasDuplicateDependentKeys', () => {
