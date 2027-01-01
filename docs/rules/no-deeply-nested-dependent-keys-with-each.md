@@ -22,6 +22,16 @@ export default Component.extend({
 });
 ```
 
+The computed property macros `mapBy` and `filterBy` build an `@each` dependent key from their property key argument, so a nested property key is also incorrect (`mapBy('todos', 'owner.name')` expands to `todos.@each.owner.name`):
+
+```js
+import { mapBy } from '@ember/object/computed';
+
+export default Component.extend({
+  ownerNames: mapBy('todos', 'owner.name'),
+});
+```
+
 Examples of **correct** code for this rule:
 
 ```js
