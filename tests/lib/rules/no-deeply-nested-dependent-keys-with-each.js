@@ -43,6 +43,23 @@ ruleTester.run('no-deeply-nested-dependent-keys-with-each', rule, {
     "import Ember from 'ember'; Ember.myFunction('foo.@each.bar.baz', function() {})",
     "import { computed } from '@ember/object'; computed.unrelatedFunction('foo.@each.bar.baz', function() {})",
     "import Ember from 'ember'; Ember.computed.unrelatedFunction('foo.@each.bar.baz', function() {})",
+
+    // Computed macros with a property key that is not nested (no dot):
+    "import { mapBy } from '@ember/object/computed'; mapBy('foo', 'bar')",
+    "import { filterBy } from '@ember/object/computed'; filterBy('foo', 'bar')",
+    "import { filterBy } from '@ember/object/computed'; filterBy('foo', 'bar', true)",
+
+    // Computed macros with a non-literal property key (should not crash or report):
+    "import { mapBy } from '@ember/object/computed'; mapBy('foo', someProperty)",
+    "import { filterBy } from '@ember/object/computed'; filterBy(foo, 'bar.baz')",
+
+    // Macros that do not build an `@each.<propertyKey>` dependency (e.g. `uniqBy` depends on `foo.[]`):
+    "import { uniqBy } from '@ember/object/computed'; uniqBy('foo', 'bar.baz')",
+
+    // Not the imported macros:
+    "mapBy('foo', 'bar.baz')",
+    "filterBy('foo', 'bar.baz')",
+    "import { mapBy } from 'some-other-module'; mapBy('foo', 'bar.baz')",
   ],
   invalid: [
     {
@@ -87,6 +104,32 @@ ruleTester.run('no-deeply-nested-dependent-keys-with-each', rule, {
     },
     {
       code: "import { computed } from '@ember/object'; class Test { @computed('foo.@each.bar.baz') get someProp() { return true; } }",
+      output: null,
+      errors: [{ message: ERROR_MESSAGE, type: 'CallExpression' }],
+    },
+
+    // Computed macros whose property key builds a deeply-nested `@each` dependency:
+    {
+      // `mapBy('foo', 'bar.baz')` builds the dependent key `foo.@each.bar.baz`.
+      code: "import { mapBy } from '@ember/object/computed'; mapBy('foo', 'bar.baz')",
+      output: null,
+      errors: [{ message: ERROR_MESSAGE, type: 'CallExpression' }],
+    },
+    {
+      // `filterBy('foo', 'bar.baz')` builds the dependent key `foo.@each.bar.baz`.
+      code: "import { filterBy } from '@ember/object/computed'; filterBy('foo', 'bar.baz')",
+      output: null,
+      errors: [{ message: ERROR_MESSAGE, type: 'CallExpression' }],
+    },
+    {
+      // `filterBy` with an additional value argument still builds `foo.@each.bar.baz`.
+      code: "import { filterBy } from '@ember/object/computed'; filterBy('foo', 'bar.baz', true)",
+      output: null,
+      errors: [{ message: ERROR_MESSAGE, type: 'CallExpression' }],
+    },
+    {
+      // Aliased import.
+      code: "import { filterBy as fb } from '@ember/object/computed'; fb('foo', 'bar.baz')",
       output: null,
       errors: [{ message: ERROR_MESSAGE, type: 'CallExpression' }],
     },
